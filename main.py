@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Waiter Ate It.
+"""The Waiter Ate It, and the empty platter is his confession.
 
 Writes the entry picture for make.fun's "Caught Red-Pawed: The Guilty Dog
 Christmas Picture Contest" bounty: a dachshund waiter in a bowtie and a
@@ -45,7 +45,10 @@ def jpeg_dimensions(data):
 
 
 def validate_image(data):
-    """Check the picture fits the gate: PNG/JPEG, <=1 MiB, <=1024x1024."""
+    """Check the picture fits the contest gate before writing it out.
+
+    The gate is PNG or JPEG, at most 1 MiB, and at most 1024x1024.
+    """
     if not data:
         raise ValueError("embedded image is empty")
     if len(data) > MAX_BYTES:
